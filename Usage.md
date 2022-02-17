@@ -2,20 +2,22 @@
 
 1. Static imports
 
-In order to use this SDK effectively, we recommend to statically import the following methods from the SDK:
+In order to use this SDK effectively, we recommend to statically import the following class from the SDK:
 
-`me.julb.sdk.github.actions.utility.GitHubActionsUtility.*`
+`me.julb.sdk.github.actions.kit.GitHubActionsKit`
 
 2. Usage examples
 
 ```java
-import static me.julb.sdk.github.actions.utility.GitHubActionsUtility.*;
+import me.julb.sdk.github.actions.kit.GitHubActionsKit;
 
 public class HelloWorld {
+        private static final GitHubActionsKit ghActionsKit = GitHubActionsKit.INSTANCE;
+
 	public static void main(String[] args) {
-		var name = getRequiredInput("name");
+		var name = ghActionsKit.getRequiredInput("name");
 		
-		setOutput("message", String.format("Hello, %s", name));
+		ghActionsKit.setOutput("message", String.format("Hello, %s", name));
 	}
 }
 ```
